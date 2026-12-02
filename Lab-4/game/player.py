@@ -1,6 +1,7 @@
 import pygame
 
 SPEED = 4
+SPRING_VELOCITY = -18
 
 
 class Player:
@@ -38,9 +39,12 @@ class Player:
                     and self.rect.bottom >= rect.top
                 ):
                     self.rect.bottom = rect.top
-                    self.vel_y = 0
-                    self.on_ground = True
                     platform.land()
+                    if platform.kind == "spring":
+                        self.vel_y = SPRING_VELOCITY
+                    else:
+                        self.vel_y = 0
+                        self.on_ground = True
                     break
 
     def draw(self, screen, cam_y):

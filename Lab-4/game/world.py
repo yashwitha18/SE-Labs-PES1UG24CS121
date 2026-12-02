@@ -6,7 +6,9 @@ import pygame
 PLATFORM_COLOR = (100, 80, 50)
 LAVA_COLOR = (220, 60, 20)
 CRUMBLE_COLOR = (184, 112, 68)
+SPRING_COLOR = (55, 190, 130)
 CRUMBLE_FRAMES = 48
+SPRING_VELOCITY = -18
 
 
 class Platform:
@@ -30,13 +32,24 @@ class Platform:
         if self.broken:
             return
         rect = self.rect.move(0, -int(cam_y))
-        color = CRUMBLE_COLOR if self.kind == "crumbling" else PLATFORM_COLOR
+        color = {
+            "crumbling": CRUMBLE_COLOR,
+            "spring": SPRING_COLOR,
+        }.get(self.kind, PLATFORM_COLOR)
         if self.kind == "crumbling" and self.crumble_frames is not None:
-            # A short, visible shake warns the player before the ledge disappears.
             rect.x += round(math.sin(frame * 1.7) * 3)
         pygame.draw.rect(screen, color, rect, border_radius=4)
         if self.kind == "crumbling" and self.crumble_frames is not None:
             pygame.draw.line(screen, (245, 205, 130), rect.midtop, rect.midbottom, 2)
+        elif self.kind == "spring":
+            points = [
+                (rect.left + 8, rect.centery),
+                (rect.left + 16, rect.top + 3),
+                (rect.left + 24, rect.bottom - 3),
+                (rect.left + 32, rect.top + 3),
+                (rect.left + 40, rect.centery),
+            ]
+            pygame.draw.lines(screen, (225, 255, 235), False, points, 3)
 
 
 def generate_platforms(width, base_y, count=30):
@@ -45,7 +58,8 @@ def generate_platforms(width, base_y, count=30):
     for _ in range(count):
         platform_width = random.randint(80, 200)
         x = random.randint(0, width - platform_width)
-        kind = "crumbling" if random.random() < 0.24 else "normal"
+        roll = random.random()
+        kind = "spring" if roll < 0.18 else "crumbling" if roll < 0.42 else "normal"
         platforms.append(Platform(pygame.Rect(x, y, platform_width, 16), kind))
         y -= random.randint(80, 130)
     return platforms
