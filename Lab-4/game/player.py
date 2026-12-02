@@ -26,18 +26,21 @@ class Player:
         self.rect.y += int(self.vel_y)
         self.on_ground = False
 
-        # Platforms are one-way ledges: land only while descending across the top.
         if self.vel_y > 0:
             for platform in platforms:
+                if platform.broken:
+                    continue
+                rect = platform.rect
                 if (
-                    self.rect.right > platform.left
-                    and self.rect.left < platform.right
-                    and previous_bottom <= platform.top
-                    and self.rect.bottom >= platform.top
+                    self.rect.right > rect.left
+                    and self.rect.left < rect.right
+                    and previous_bottom <= rect.top
+                    and self.rect.bottom >= rect.top
                 ):
-                    self.rect.bottom = platform.top
+                    self.rect.bottom = rect.top
                     self.vel_y = 0
                     self.on_ground = True
+                    platform.land()
                     break
 
     def draw(self, screen, cam_y):
