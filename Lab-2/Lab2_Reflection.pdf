@@ -1,0 +1,105 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1846 >>
+stream
+BT
+/F1 10 Tf
+50 790 Td
+14 TL
+(LAB 2 - JIRA AGILE BACKLOG AND SPRINT SIMULATION) Tj
+T*
+() Tj
+T*
+(Project: Hospital Bed & ICU Allocation Dashboard \(HBIAD\)) Tj
+T*
+(Sprint 2: 2-9 Dec 2026 \(one week\) | Planned: 16 points) Tj
+T*
+() Tj
+T*
+(JIRA WORK ITEMS) Tj
+T*
+(HBIAD-15 - Propagate Bed Status Updates Under One Second) Tj
+T*
+(High priority | 8 points | Sprint 2: Done) Tj
+T*
+(HBIAD-16 - Maintain Accurate, Conflict-Free Allocation Records) Tj
+T*
+(High priority | 8 points | Sprint 2: Done) Tj
+T*
+() Tj
+T*
+(REFLECTION) Tj
+T*
+(Prioritization: High priority went to patient acuity, bed visibility and) Tj
+T*
+(allocation, and ICU capacity because they affect safe placement. Ambulance) Tj
+T*
+(transfer coordination remained Medium.) Tj
+T*
+() Tj
+T*
+(Estimation: The two cross-cutting reliability and performance stories) Tj
+T*
+(received 8 points each on the Fibonacci scale to represent uncertainty.) Tj
+T*
+(Sprint 2 planned 16 points and closed with both stories Done.) Tj
+T*
+() Tj
+T*
+(Outcome: The active board showed all 16 planned points complete. HBIAD-15) Tj
+T*
+(moved through In Progress to Done. Jira offered only To Do and Done for) Tj
+T*
+(HBIAD-16, so it moved directly to Done. This workflow inconsistency should) Tj
+T*
+(be corrected before using the board with a team.) Tj
+T*
+() Tj
+T*
+(BURNDOWN LIMITATION) Tj
+T*
+(Jira confirmed Sprint 2 started and its completion dialog reported 2) Tj
+T*
+(completed work items. The Burndown Chart page stayed on a loading screen,) Tj
+T*
+(so no daily remaining-work series was available. The final 16/16 result is) Tj
+T*
+(verifiable, but daily velocity, delays, and early completion cannot be) Tj
+T*
+(inferred. No chart was fabricated.) Tj
+T*
+() Tj
+T*
+(Sprint 1 was already marked completed on the board before this work.) Tj
+T*
+(See the Lab-2 README for links to the Jira board and both issues.) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000002089 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2215
+%%EOF
